@@ -105,9 +105,9 @@
   <section class="screen" id="screen-cert">
     <div class="certificate" id="certificate">
       <div class="cert-inner">
-        <p class="cert-kicker">Hawassa, Ethiopia</p>
+        <p class="cert-kicker">A promise of family · Hawassa, Ethiopia</p>
         <h2 class="cert-title">Certificate of Sisterhood</h2>
-        <p class="cert-body">This certifies that</p>
+        <p class="cert-body">This certificate is proudly presented to</p>
         <p class="cert-name" id="certName">—</p>
         <p class="cert-body cert-long">
           is hereby recognised as the <strong>Little Sister of Luel Zelalem</strong>, with all the rights,
@@ -129,7 +129,8 @@
 
         <div class="cert-foot">
           <span id="certDate"></span>
-          <span class="seal" id="seal">✦</span>
+          <span class="cert-code" id="certCode"></span>
+          <span class="seal" id="seal" aria-label="Official sisterhood seal">✦</span>
         </div>
       </div>
     </div>
@@ -141,15 +142,47 @@
     <p class="fineprint" id="sealMsg">Sign in the box above with your finger, then seal it.</p>
   </section>
 
-  <!-- SCREEN 5: done -->
-  <section class="screen" id="screen-done">
-    <p class="eyebrow">Filed and sealed</p>
-    <h2 class="title small">It's official.</h2>
-    <p class="lede" id="doneText">Welcome to the family.</p>
-    <div class="card">
-      <p class="fineprint">Luel has been notified. Expect a message soon — probably several.</p>
-      <button type="button" class="btn btn-ghost" onclick="location.reload()">Start over</button>
+  <!-- SCREEN 5: congratulations -->
+  <section class="screen" id="screen-congrats">
+    <p class="eyebrow">Approved · signed · sealed</p>
+    <div class="celebration-stars" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
     </div>
+    <h2 class="celebration-title">CONGRATULATIONS,<br><span id="congratsName">—</span>!</h2>
+    <p class="lede celebration-lede">Your application has been accepted. The family just got a little bigger.</p>
+
+    <div class="card celebration-card">
+      <p class="celebration-label">A new title, officially yours</p>
+      <h3>Little Sister of Luel Zelalem</h3>
+      <p>You made it through the application, ticked the important boxes, and signed your certificate. Welcome to the family!</p>
+      <div class="celebration-stamp">OFFICIALLY FAMILY <span>♥</span></div>
+      <button type="button" class="btn btn-primary" id="continueToWelcome">Read your welcome letter</button>
+    </div>
+    <p class="fineprint celebration-footnote">No exams, no tuition fees, and absolutely no need to be perfect. Just be yourself.</p>
+  </section>
+
+  <!-- SCREEN 6: welcome letter and notification -->
+  <section class="screen" id="screen-welcome">
+    <p class="eyebrow">A little note from your big brother</p>
+    <h2 class="title small">Welcome to the family.</h2>
+    <div class="card welcome-card">
+      <p class="letter-greeting" id="welcomeGreeting">Dear new little sister,</p>
+      <p>I once said that I wished I had a sister. You said you would be one, and that meant more to me than you might realise.</p>
+      <p>I cannot promise I will never worry about you. I probably will. But I can promise to respect your freedom, support your choices, listen when you need someone, celebrate your wins, and remind you that you do not have to handle everything alone.</p>
+      <p>Keep being yourself. Keep doing the things you love. And remember that this sisterhood is about care, trust, laughter, and having someone in your corner.</p>
+      <p class="letter-signoff">With love and a lifetime supply of check-ins,<br><span>Luel</span></p>
+    </div>
+
+    <div class="notification-panel pending" id="notificationPanel" role="status" aria-live="polite">
+      <p class="notification-heading" id="notificationTitle">Checking the notification…</p>
+      <p id="notificationStatus">The website is trying to send Luel an alert about your signed certificate.</p>
+    </div>
+
+    <div class="welcome-actions">
+      <button type="button" class="btn btn-primary" id="printCertificateBtn">Save / print your certificate</button>
+      <button type="button" class="btn btn-ghost" id="copyNoticeBtn">Copy a message for Luel</button>
+    </div>
+    <p class="fineprint" id="copyNoticeFeedback" aria-live="polite">Keep your certificate as a little reminder of this day.</p>
   </section>
 
 </main>
