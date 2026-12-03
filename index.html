@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Little Sister Application — Luel Zelalem</title>
+<meta name="description" content="A formal, entirely serious application to become Luel's little sister." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<main class="wrap">
+
+  <!-- SCREEN 1: name -->
+  <section class="screen active" id="screen-name">
+    <p class="eyebrow">A formal application</p>
+    <h1 class="title">Little Sister<br><span>of Luel</span></h1>
+    <p class="lede">Someone once said she would be my sister. This page exists to make it official.</p>
+
+    <form id="nameForm" class="card" autocomplete="off">
+      <label for="nominee" class="label">Enter the name of the nominee</label>
+      <input id="nominee" name="nominee" type="text" placeholder="Her name" maxlength="40" required />
+      <button type="submit" class="btn btn-primary">Begin the application</button>
+      <p class="fineprint">Takes about one minute. No lawyers were involved, unfortunately.</p>
+    </form>
+  </section>
+
+  <!-- SCREEN 2: criteria -->
+  <section class="screen" id="screen-criteria">
+    <p class="eyebrow">Part one of two</p>
+    <h2 class="title small">The criteria</h2>
+    <p class="lede">Tick each one that applies to you. Three are required. One is a bonus.</p>
+
+    <div class="card">
+      <ul class="criteria" id="criteriaList">
+        <li>
+          <label class="crit">
+            <input type="checkbox" data-required="true" id="c1" />
+            <span class="tick" aria-hidden="true"></span>
+            <span class="crit-text">
+              <strong>Be a woman.</strong>
+              <em>Required</em>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="crit">
+            <input type="checkbox" data-required="true" id="c2" />
+            <span class="tick" aria-hidden="true"></span>
+            <span class="crit-text">
+              <strong>Be free, and do what you like.</strong>
+              <em>Required</em>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="crit">
+            <input type="checkbox" data-required="false" id="c3" />
+            <span class="tick" aria-hidden="true"></span>
+            <span class="crit-text">
+              <strong>Be kind to others.</strong>
+              <em class="optional">Optional, but strongly encouraged</em>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="crit">
+            <input type="checkbox" data-required="true" id="c4" />
+            <span class="tick" aria-hidden="true"></span>
+            <span class="crit-text">
+              <strong>Be okay with Luel constantly worrying about you — and sometimes about your friends.</strong>
+              <em>Required. It is his responsibility.</em>
+            </span>
+          </label>
+        </li>
+      </ul>
+
+      <button type="button" class="btn btn-primary" id="toConfirm" disabled>Continue</button>
+      <p class="fineprint" id="critHint">Tick the three required boxes to continue.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: are you sure -->
+  <section class="screen" id="screen-confirm">
+    <p class="eyebrow">Part two of two</p>
+    <h2 class="title small">Are you sure?</h2>
+    <p class="lede">This is a lifelong appointment. There is no undo button, no resignation letter, and no way out of the birthday reminders.</p>
+
+    <div class="card confirm-card">
+      <div class="btn-row">
+        <button type="button" class="btn btn-yes" id="yesBtn">Yes, I'm sure</button>
+        <button type="button" class="btn btn-no" id="noBtn">No</button>
+      </div>
+      <p class="fineprint" id="noMsg">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: certificate -->
+  <section class="screen" id="screen-cert">
+    <div class="certificate" id="certificate">
+      <div class="cert-inner">
+        <p class="cert-kicker">Hawassa, Ethiopia</p>
+        <h2 class="cert-title">Certificate of Sisterhood</h2>
+        <p class="cert-body">This certifies that</p>
+        <p class="cert-name" id="certName">—</p>
+        <p class="cert-body cert-long">
+          is hereby recognised as the <strong>Little Sister of Luel Zelalem</strong>, with all the rights,
+          worries, unsolicited advice and random check-in messages that come with the position.
+        </p>
+
+        <div class="cert-signatures">
+          <div class="sig-block">
+            <p class="sig-name">Luel Zelalem</p>
+            <p class="sig-line"></p>
+            <p class="sig-role">The brother, officially</p>
+          </div>
+          <div class="sig-block">
+            <canvas id="sigPad" width="300" height="90" aria-label="Sign here"></canvas>
+            <p class="sig-line"></p>
+            <p class="sig-role" id="sigRole">The sister — sign here</p>
+          </div>
+        </div>
+
+        <div class="cert-foot">
+          <span id="certDate"></span>
+          <span class="seal" id="seal">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-actions">
+      <button type="button" class="btn btn-ghost" id="clearSig">Clear signature</button>
+      <button type="button" class="btn btn-primary" id="sealBtn" disabled>Sign and seal</button>
+    </div>
+    <p class="fineprint" id="sealMsg">Sign in the box above with your finger, then seal it.</p>
+  </section>
+
+  <!-- SCREEN 5: done -->
+  <section class="screen" id="screen-done">
+    <p class="eyebrow">Filed and sealed</p>
+    <h2 class="title small">It's official.</h2>
+    <p class="lede" id="doneText">Welcome to the family.</p>
+    <div class="card">
+      <p class="fineprint">Luel has been notified. Expect a message soon — probably several.</p>
+      <button type="button" class="btn btn-ghost" onclick="location.reload()">Start over</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
