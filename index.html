@@ -121,9 +121,14 @@
             <p class="sig-role">The brother, officially</p>
           </div>
           <div class="sig-block">
+            <div class="signature-guide" id="signatureGuide">
+              <span class="guide-pen" aria-hidden="true">✍</span>
+              <span class="guide-copy"><strong>Sign here</strong><small>Use your finger or mouse in the box below.</small></span>
+              <span class="guide-arrow" aria-hidden="true">↓</span>
+            </div>
             <canvas id="sigPad" width="300" height="90" aria-label="Sign here"></canvas>
             <p class="sig-line"></p>
-            <p class="sig-role" id="sigRole">The sister — sign here</p>
+            <p class="sig-role" id="sigRole">Little sister</p>
           </div>
         </div>
 
@@ -139,7 +144,7 @@
       <button type="button" class="btn btn-ghost" id="clearSig">Clear signature</button>
       <button type="button" class="btn btn-primary" id="sealBtn" disabled>Sign and seal</button>
     </div>
-    <p class="fineprint" id="sealMsg">Sign in the box above with your finger, then seal it.</p>
+    <p class="fineprint" id="sealMsg">Sign in the box above with your finger or mouse, then press “Sign and seal”.</p>
   </section>
 
   <!-- SCREEN 5: congratulations -->
