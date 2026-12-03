@@ -164,8 +164,10 @@ function moveStroke(e) {
   sigCtx.stroke();
   if (!sigHasInk) {
     sigHasInk = true;
+    const guide = document.getElementById("signatureGuide");
+    if (guide) guide.classList.add("has-signature");
     document.getElementById("sealBtn").disabled = false;
-    document.getElementById("sealMsg").textContent = "Looks good. Seal it when you're ready.";
+    document.getElementById("sealMsg").textContent = "Signature added. Press “Sign and seal” when you're ready.";
   }
 }
 
@@ -180,8 +182,10 @@ document.getElementById("clearSig").addEventListener("click", function () {
   const rect = sigCanvas.getBoundingClientRect();
   sigCtx.clearRect(0, 0, rect.width, rect.height);
   sigHasInk = false;
+  const guide = document.getElementById("signatureGuide");
+  if (guide) guide.classList.remove("has-signature");
   document.getElementById("sealBtn").disabled = true;
-  document.getElementById("sealMsg").textContent = "Sign in the box above with your finger, then seal it.";
+  document.getElementById("sealMsg").textContent = "Sign in the box above with your finger or mouse, then press “Sign and seal”.";
 });
 
 /* ---------- sealing ---------- */
