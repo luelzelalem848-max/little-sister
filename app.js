@@ -6,7 +6,7 @@
 
 // Where the "she signed it" notification is sent. Filled in after deploy.
 const NOTIFY_EMAIL = "luelzelalem848@gmail.com";
-const NOTIFY_URL = "https://formsubmit.co/ajax/" + NOTIFY_EMAIL;
+const NOTIFY_URL = "https://formsubmit.co/ajax/" + encodeURIComponent(NOTIFY_EMAIL);
 let certificateCode = "";
 
 // The name she types on the first screen. Used later on the certificate.
@@ -203,6 +203,7 @@ async function notifyLuel() {
       body: JSON.stringify({
         _subject: "Little Sister application completed",
         _template: "table",
+        _captcha: "false",
         applicant_name: nomineeName,
         recipient_email: NOTIFY_EMAIL,
         signed_at: new Date().toLocaleString("en-GB", {
@@ -239,7 +240,7 @@ async function notifyLuel() {
 
     return {
       ok: true,
-      message: "The email service accepted the notification request for " + NOTIFY_EMAIL + "."
+      message: "FormSubmit accepted the request for " + NOTIFY_EMAIL + ". This is not a delivery receipt."
     };
   } catch (error) {
     if (error && error.name === "AbortError") {
@@ -263,13 +264,16 @@ function setNotificationStatus(result) {
   panel.classList.remove("pending", "success", "error");
   if (result.ok) {
     panel.classList.add("success");
-    title.textContent = "Alert request accepted";
-    status.textContent = result.message + " For first-time setup, check this inbox for a FormSubmit activation email and activate the form. After activation, check your inbox and spam folder for future alerts.";
+    title.textContent = "Email request accepted";
+    status.textContent = result.message + " For the first submission, FormSubmit may send an activation email. Check your inbox and spam folder, and approve the form if asked.";
   } else {
     panel.classList.add("error");
-    title.textContent = "Automatic alert not confirmed";
-    status.textContent = result.message + " Your certificate is still complete. Use the button below to copy a message and let Luel know directly.";
+    title.textContent = "Email request not confirmed";
+    status.textContent = result.message + " Your certificate is still complete. You can retry or use the email button to contact Luel yourself.";
   }
+
+  const retryButton = document.getElementById("retryNoticeBtn");
+  if (retryButton) retryButton.hidden = result.ok;
 }
 
 function launchConfetti() {
@@ -329,6 +333,16 @@ document.getElementById("printCertificateBtn").addEventListener("click", functio
 });
 
 document.getElementById("copyNoticeBtn").addEventListener("click", copyNoticeMessage);
+
+document.getElementById("retryNoticeBtn").addEventListener("click", async function () {
+  const button = document.getElementById("retryNoticeBtn");
+  button.disabled = true;
+  button.textContent = "Trying again…";
+  const result = await notifyLuel();
+  setNotificationStatus(result);
+  button.disabled = false;
+  button.textContent = "Try notification again";
+});
 
 document.getElementById("emailLuelBtn").addEventListener("click", function () {
   const subject = encodeURIComponent("Little Sister application completed");
