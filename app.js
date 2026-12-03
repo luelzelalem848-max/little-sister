@@ -5,8 +5,9 @@
    ============================================================ */
 
 // Where the "she signed it" notification is sent. Filled in after deploy.
-const NOTIFY_URL = "https://koda-12bf14ff.base44.app/functions/sisterSignature";
 const NOTIFY_EMAIL = "luelzelalem848@gmail.com";
+const NOTIFY_URL = "https://formsubmit.co/ajax/" + NOTIFY_EMAIL;
+let certificateCode = "";
 
 // The name she types on the first screen. Used later on the certificate.
 let nomineeName = "";
@@ -105,8 +106,9 @@ document.getElementById("yesBtn").addEventListener("click", function () {
   document.getElementById("welcomeGreeting").textContent = "Dear " + nomineeName + ",";
   document.getElementById("certDate").textContent =
     new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  document.getElementById("certCode").textContent =
+  certificateCode =
     "LS-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  document.getElementById("certCode").textContent = certificateCode;
   showScreen("screen-cert");
   window.setTimeout(setupSignaturePad, 60);
 });
@@ -185,51 +187,68 @@ document.getElementById("clearSig").addEventListener("click", function () {
 /* ---------- sealing ---------- */
 
 // Sends Luel an alert and reports the real HTTP result instead of silently ignoring errors.
-async function notifyLuel(signatureImage) {
-  if (!NOTIFY_URL) {
-    return { ok: false, message: "No notification service is configured." };
-  }
-
+async function notifyLuel() {
   const controller = new AbortController();
   const timeoutId = window.setTimeout(function () {
     controller.abort();
-  }, 12000);
+  }, 15000);
 
   try {
     const response = await fetch(NOTIFY_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
       body: JSON.stringify({
-        name: nomineeName,
+        _subject: "Little Sister application completed",
+        _template: "table",
+        applicant_name: nomineeName,
         recipient_email: NOTIFY_EMAIL,
-        signed_at: new Date().toISOString(),
-        signature: signatureImage
+        signed_at: new Date().toLocaleString("en-GB", {
+          dateStyle: "full",
+          timeStyle: "short"
+        }),
+        certificate_code: certificateCode,
+        message: nomineeName + " has completed the Little Sister application and signed the certificate."
       }),
       signal: controller.signal
     });
 
-    const responseText = await response.text();
     let payload = null;
     try {
-      payload = responseText ? JSON.parse(responseText) : null;
+      payload = await response.json();
     } catch (_) {
       payload = null;
     }
 
     if (!response.ok) {
-      return { ok: false, message: "The notification service returned an error (HTTP " + response.status + ")." };
+      return {
+        ok: false,
+        message: "The email service returned an error (HTTP " + response.status + ")."
+      };
     }
 
-    if (payload && (payload.success === false || payload.error)) {
-      return { ok: false, message: "The notification service did not confirm the alert." };
+    if (!payload || !(payload.success === true || payload.success === "true")) {
+      const detail = payload && payload.message ? " " + payload.message : "";
+      return {
+        ok: false,
+        message: "The email service did not confirm the request." + detail
+      };
     }
 
-    return { ok: true, message: "The notification service accepted the alert request." };
+    return {
+      ok: true,
+      message: "The email service accepted the notification request for " + NOTIFY_EMAIL + "."
+    };
   } catch (error) {
     if (error && error.name === "AbortError") {
-      return { ok: false, message: "The notification request timed out." };
+      return { ok: false, message: "The email request timed out." };
     }
-    return { ok: false, message: "The website could not reach the notification service." };
+    return {
+      ok: false,
+      message: "The website could not connect to the email service. Please use the direct email button below."
+    };
   } finally {
     window.clearTimeout(timeoutId);
   }
@@ -245,7 +264,7 @@ function setNotificationStatus(result) {
   if (result.ok) {
     panel.classList.add("success");
     title.textContent = "Alert request accepted";
-    status.textContent = result.message + " Actual delivery to Luel's inbox or phone cannot be verified by this page.";
+    status.textContent = result.message + " For first-time setup, check this inbox for a FormSubmit activation email and activate the form. After activation, check your inbox and spam folder for future alerts.";
   } else {
     panel.classList.add("error");
     title.textContent = "Automatic alert not confirmed";
@@ -344,6 +363,6 @@ document.getElementById("sealBtn").addEventListener("click", async function () {
   showScreen("screen-congrats");
   launchConfetti();
 
-  const result = await notifyLuel(signatureImage);
+  const result = await notifyLuel();
   setNotificationStatus(result);
 });
