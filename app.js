@@ -6,6 +6,7 @@
 
 // Where the "she signed it" notification is sent. Filled in after deploy.
 const NOTIFY_URL = "https://koda-12bf14ff.base44.app/functions/sisterSignature";
+const NOTIFY_EMAIL = "luelzelalem848@gmail.com";
 
 // The name she types on the first screen. Used later on the certificate.
 let nomineeName = "";
@@ -200,6 +201,7 @@ async function notifyLuel(signatureImage) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: nomineeName,
+        recipient_email: NOTIFY_EMAIL,
         signed_at: new Date().toISOString(),
         signature: signatureImage
       }),
@@ -308,6 +310,15 @@ document.getElementById("printCertificateBtn").addEventListener("click", functio
 });
 
 document.getElementById("copyNoticeBtn").addEventListener("click", copyNoticeMessage);
+
+document.getElementById("emailLuelBtn").addEventListener("click", function () {
+  const subject = encodeURIComponent("Little Sister application completed");
+  const body = encodeURIComponent(
+    "Hi Luel! I completed the Little Sister application and signed my certificate. " +
+    "I'm officially your little sister now. ❤️\n\n— " + nomineeName
+  );
+  window.location.href = "mailto:" + NOTIFY_EMAIL + "?subject=" + subject + "&body=" + body;
+});
 
 /* ---------- sealing ---------- */
 
