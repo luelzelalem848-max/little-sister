@@ -100,8 +100,12 @@ document.getElementById("noBtn").addEventListener("click", function () {
 
 document.getElementById("yesBtn").addEventListener("click", function () {
   document.getElementById("certName").textContent = nomineeName;
+  document.getElementById("congratsName").textContent = nomineeName;
+  document.getElementById("welcomeGreeting").textContent = "Dear " + nomineeName + ",";
   document.getElementById("certDate").textContent =
     new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("certCode").textContent =
+    "LS-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
   showScreen("screen-cert");
   window.setTimeout(setupSignaturePad, 60);
 });
@@ -179,23 +183,135 @@ document.getElementById("clearSig").addEventListener("click", function () {
 
 /* ---------- sealing ---------- */
 
-// Sends Luel a notification that the certificate was signed.
-// If the notification fails, the certificate still completes on her screen.
-function notifyLuel(signatureImage) {
-  if (!NOTIFY_URL) return Promise.resolve();
+// Sends Luel an alert and reports the real HTTP result instead of silently ignoring errors.
+async function notifyLuel(signatureImage) {
+  if (!NOTIFY_URL) {
+    return { ok: false, message: "No notification service is configured." };
+  }
 
-  return fetch(NOTIFY_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: nomineeName,
-      signed_at: new Date().toISOString(),
-      signature: signatureImage
-    })
-  }).catch(function () { /* silent: never block her certificate */ });
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(function () {
+    controller.abort();
+  }, 12000);
+
+  try {
+    const response = await fetch(NOTIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: nomineeName,
+        signed_at: new Date().toISOString(),
+        signature: signatureImage
+      }),
+      signal: controller.signal
+    });
+
+    const responseText = await response.text();
+    let payload = null;
+    try {
+      payload = responseText ? JSON.parse(responseText) : null;
+    } catch (_) {
+      payload = null;
+    }
+
+    if (!response.ok) {
+      return { ok: false, message: "The notification service returned an error (HTTP " + response.status + ")." };
+    }
+
+    if (payload && (payload.success === false || payload.error)) {
+      return { ok: false, message: "The notification service did not confirm the alert." };
+    }
+
+    return { ok: true, message: "The notification service accepted the alert request." };
+  } catch (error) {
+    if (error && error.name === "AbortError") {
+      return { ok: false, message: "The notification request timed out." };
+    }
+    return { ok: false, message: "The website could not reach the notification service." };
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
 }
 
-document.getElementById("sealBtn").addEventListener("click", function () {
+function setNotificationStatus(result) {
+  const panel = document.getElementById("notificationPanel");
+  const title = document.getElementById("notificationTitle");
+  const status = document.getElementById("notificationStatus");
+  if (!panel || !title || !status) return;
+
+  panel.classList.remove("pending", "success", "error");
+  if (result.ok) {
+    panel.classList.add("success");
+    title.textContent = "Alert request accepted";
+    status.textContent = result.message + " Actual delivery to Luel's inbox or phone cannot be verified by this page.";
+  } else {
+    panel.classList.add("error");
+    title.textContent = "Automatic alert not confirmed";
+    status.textContent = result.message + " Your certificate is still complete. Use the button below to copy a message and let Luel know directly.";
+  }
+}
+
+function launchConfetti() {
+  const colours = ["#a78bfa", "#8b5cf6", "#f9a8d4", "#f472b6", "#efe9ff"];
+  for (let i = 0; i < 42; i += 1) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor = colours[i % colours.length];
+    piece.style.animationDelay = Math.random() * 0.8 + "s";
+    piece.style.animationDuration = 2.8 + Math.random() * 1.8 + "s";
+    piece.style.transform = "rotate(" + Math.floor(Math.random() * 360) + "deg)";
+    document.body.appendChild(piece);
+    window.setTimeout(function () {
+      piece.remove();
+    }, 5200);
+  }
+}
+
+function buildNoticeMessage() {
+  return "Hi Luel! I completed the Little Sister application and signed my certificate. I'm officially your little sister now. ❤️ — " + nomineeName;
+}
+
+async function copyNoticeMessage() {
+  const feedback = document.getElementById("copyNoticeFeedback");
+  const message = buildNoticeMessage();
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(message);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
+    feedback.textContent = "Message copied. You can paste it into your chat with Luel.";
+  } catch (_) {
+    const helper = document.createElement("textarea");
+    helper.value = message;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    const copied = document.execCommand("copy");
+    helper.remove();
+    feedback.textContent = copied
+      ? "Message copied. You can paste it into your chat with Luel."
+      : "Copy this message manually: " + message;
+  }
+}
+
+document.getElementById("continueToWelcome").addEventListener("click", function () {
+  showScreen("screen-welcome");
+});
+
+document.getElementById("printCertificateBtn").addEventListener("click", function () {
+  window.print();
+});
+
+document.getElementById("copyNoticeBtn").addEventListener("click", copyNoticeMessage);
+
+/* ---------- sealing ---------- */
+
+document.getElementById("sealBtn").addEventListener("click", async function () {
   if (!sigHasInk) return;
 
   const btn = document.getElementById("sealBtn");
@@ -203,15 +319,20 @@ document.getElementById("sealBtn").addEventListener("click", function () {
   btn.textContent = "Sealing…";
 
   const signatureImage = sigCanvas.toDataURL("image/png");
-
   document.getElementById("seal").classList.add("stamped");
   document.getElementById("sigRole").textContent = "The sister, signed";
-  document.getElementById("doneText").textContent =
-    nomineeName + ", welcome to the family. Officially.";
 
-  notifyLuel(signatureImage).then(function () {
-    window.setTimeout(function () {
-      showScreen("screen-done");
-    }, 900);
-  });
+  const panel = document.getElementById("notificationPanel");
+  const title = document.getElementById("notificationTitle");
+  const status = document.getElementById("notificationStatus");
+  panel.classList.remove("success", "error");
+  panel.classList.add("pending");
+  title.textContent = "Sending an alert to Luel…";
+  status.textContent = "Your certificate is sealed. The website is now contacting its notification service.";
+
+  showScreen("screen-congrats");
+  launchConfetti();
+
+  const result = await notifyLuel(signatureImage);
+  setNotificationStatus(result);
 });
