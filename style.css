@@ -552,3 +552,159 @@ input[type=text]:focus {
   #screen-cert > .eyebrow, .cert-actions, #sealMsg { display: none !important; }
   .certificate { max-width: none; margin: 0; border: 0; box-shadow: none; }
 }
+
+
+/* Purple is her colour: keep it clear, warm and unmistakably purple. */
+:root {
+  --purple-900: #21152f;
+  --purple-800: #2b1c3e;
+  --purple-700: #392451;
+  --purple-600: #563575;
+  --purple-400: #8b63b8;
+  --purple-300: #c2a8df;
+  --pink-400: #d58bb5;
+  --pink-300: #e6b1ce;
+  --ink: #f7f1fc;
+  --muted: #c5b6d3;
+  --line: #59436f;
+}
+body {
+  background: #21152f !important;
+  color: #f7f1fc !important;
+}
+.wrap { color: #f7f1fc; }
+.topbar { border-color: #59436f; }
+.wordmark, .title, .title.small, .celebration-title { color: #f7f1fc; }
+.wordmark-mark { background: #79539f; color: #fff; }
+.topbar-note, .lede, .page-signoff { color: #c5b6d3; }
+.eyebrow { color: #e6b1ce; }
+.title span, .celebration-title span { color: #c2a8df; }
+.card, .paper-card, .welcome-letter {
+  background: #30203f !important;
+  border: 1px solid #59436f !important;
+  color: #f7f1fc;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+.label, .crit-text strong, .confirm-question { color: #f7f1fc; }
+input[type="text"] {
+  background: #21152f;
+  border-color: #72568c;
+  color: #fff;
+}
+input[type="text"]::placeholder { color: #a995bb; }
+input[type="text"]:focus { border-color: #c2a8df; }
+.btn-primary, .btn-yes {
+  background: #79539f !important;
+  color: #fff !important;
+  border-color: #79539f !important;
+}
+.btn-primary:hover:not(:disabled), .btn-yes:hover {
+  background: #8a66ad !important;
+}
+.btn-ghost, .btn-secondary, .btn-no {
+  background: #39284c !important;
+  color: #eadff4 !important;
+  border-color: #72568c !important;
+}
+.btn-ghost:hover, .btn-secondary:hover, .btn-no:hover {
+  background: #48325f !important;
+  border-color: #c2a8df !important;
+}
+.fineprint, .helper { color: #bba9cb; }
+.crit {
+  background: #2b1c3e;
+  border-color: #59436f;
+}
+.crit:hover { border-color: #a88bc7; }
+.crit-text em { color: #e6b1ce; }
+.crit-text em.optional { color: #bba9cb; }
+.tick { border-color: #987bb1; background: #21152f; }
+.crit input:checked + .tick {
+  background: #79539f;
+  border-color: #79539f;
+}
+.confirm-card { background: #30203f !important; }
+.congrats-copy { color: #c5b6d3; }
+.congrats-note {
+  background: #30203f;
+  border-left-color: #d58bb5;
+  color: #e7dced;
+}
+.congrats-note .note-label { color: #e6b1ce; }
+.celebration-card {
+  background: #30203f !important;
+  border-color: #59436f !important;
+}
+.celebration-card h3 { color: #f7f1fc; }
+.celebration-card > p:not(.celebration-label) { color: #c5b6d3; }
+.celebration-label { color: #e6b1ce; }
+.celebration-stamp { border-color: #d58bb5; color: #e6b1ce; }
+.welcome-letter p { color: #e3d8eb; }
+.welcome-letter .letter-greeting, .letter-signoff span { color: #d4b9ec; }
+.notification-panel {
+  background: #30203f;
+  border-color: #59436f;
+}
+.notification-heading { color: #f7f1fc; }
+.notification-panel p:last-child { color: #c5b6d3; }
+.notification-panel.success { border-color: #9cbd9e; }
+.notification-panel.error { border-color: #d69aad; }
+.site-footer { border-color: #59436f; color: #bba9cb; }
+
+/* A visible cue tells her exactly where and how to sign. */
+.signature-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 12px;
+  margin: 8px 0 7px;
+  border: 1px dashed #a88bc7;
+  border-radius: 9px;
+  background: #f3edf8;
+  color: #392451;
+}
+.guide-pen {
+  display: inline-block;
+  color: #79539f;
+  font-size: 25px;
+  transform-origin: 70% 80%;
+  animation: pen-point 1.15s ease-in-out infinite;
+}
+.guide-copy { display: flex; flex-direction: column; line-height: 1.3; }
+.guide-copy strong { font-size: 13px; color: #392451; }
+.guide-copy small { font-size: 11px; color: #766187; }
+.guide-arrow {
+  color: #79539f;
+  font-size: 22px;
+  animation: arrow-nudge 1s ease-in-out infinite;
+}
+@keyframes pen-point {
+  0%, 100% { transform: translateY(-2px) rotate(-12deg); }
+  50% { transform: translateY(4px) rotate(5deg); }
+}
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+.signature-guide.has-signature { display: none; }
+#sigPad {
+  background: #fffdfb !important;
+  border: 2px solid #a88bc7 !important;
+  border-radius: 9px;
+  min-height: 88px;
+  cursor: crosshair;
+}
+.sig-role { color: #c2a8df; }
+.cert-actions .btn-primary { background: #79539f !important; }
+@media (max-width: 560px) {
+  .signature-guide { justify-content: flex-start; }
+  .guide-arrow { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-pen, .guide-arrow { animation: none !important; }
+}
+@media print {
+  body { background: #fff !important; color: #222 !important; }
+  .signature-guide { display: none !important; }
+}
