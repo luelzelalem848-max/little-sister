@@ -258,3 +258,96 @@ input[type=text]::placeholder{color:#7d6ea3}
   .cert-inner{padding:26px 16px 20px}
   .card{padding:22px 16px}
 }
+
+
+/* congratulations and welcome screens */
+.celebration-title{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(38px,9vw,62px);
+  line-height:.98;
+  font-weight:600;
+  letter-spacing:.015em;
+  text-align:center;
+  margin:6px 0 18px;
+}
+.celebration-title span{color:var(--pink-300);font-style:italic;overflow-wrap:anywhere}
+.celebration-lede{text-align:center;margin-left:auto;margin-right:auto}
+.celebration-stars{
+  display:flex;justify-content:center;gap:18px;
+  color:var(--pink-300);font-size:23px;margin:2px 0 12px;
+}
+.celebration-stars span:nth-child(even){color:var(--purple-300);font-size:17px;transform:translateY(8px)}
+.celebration-card{text-align:center;padding:30px 24px}
+.celebration-label{
+  color:var(--pink-300);font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;
+}
+.celebration-card h3{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(26px,6vw,36px);color:#fff;margin-bottom:12px;
+}
+.celebration-card > p:not(.celebration-label){color:var(--muted);font-size:14px;line-height:1.7;max-width:43ch;margin:0 auto}
+.celebration-stamp{
+  display:inline-flex;align-items:center;gap:9px;
+  margin:22px auto 2px;padding:9px 15px;border-radius:999px;
+  border:1px solid rgba(244,114,182,.45);
+  color:var(--pink-300);font-size:10px;font-weight:600;letter-spacing:.17em;
+  transform:rotate(-3deg);
+}
+.celebration-stamp span{font-size:14px}
+.celebration-card .btn-primary{margin-top:24px}
+.celebration-footnote{text-align:center;margin-top:16px}
+
+.welcome-card{padding:28px 26px}
+.welcome-card p{color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:14px}
+.welcome-card .letter-greeting{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:27px;font-style:italic;color:var(--pink-300);margin-bottom:18px;
+}
+.welcome-card .letter-signoff{margin-top:22px;margin-bottom:0}
+.letter-signoff span{
+  display:inline-block;margin-top:4px;
+  font-family:'Mrs Saint Delafield',cursive;font-size:35px;color:var(--purple-300);
+}
+.notification-panel{
+  margin-top:16px;padding:17px 18px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(30,15,54,.6);
+}
+.notification-heading{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.notification-panel p:last-child{font-size:12px;line-height:1.6;color:var(--muted)}
+.notification-panel.success{border-color:rgba(167,139,250,.55)}
+.notification-panel.error{border-color:rgba(244,114,182,.55)}
+.notification-panel.pending{border-color:rgba(167,139,250,.3)}
+.welcome-actions{display:flex;gap:10px;align-items:stretch;margin-top:16px}
+.welcome-actions .btn{flex:1;min-width:0}
+.welcome-actions .btn-primary{margin-top:0;width:auto}
+#copyNoticeFeedback{margin-top:12px}
+.confetti-piece{
+  position:fixed;top:-18px;width:8px;height:13px;border-radius:2px;
+  z-index:20;pointer-events:none;
+  animation:confetti-fall 3.5s ease-in forwards;
+}
+@keyframes confetti-fall{
+  0%{top:-18px;opacity:1}
+  100%{top:105vh;opacity:0}
+}
+
+@media (max-width:520px){
+  .welcome-actions{flex-direction:column}
+  .welcome-actions .btn-primary{width:100%}
+  .celebration-card{padding:25px 17px}
+  .welcome-card{padding:24px 18px}
+}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{height:auto;background:#fff!important;color:#000!important;padding:0!important;display:block!important}
+  .glow,.cert-actions,.fineprint,.celebration-stars{display:none!important}
+  .wrap{width:100%;max-width:none;margin:0;padding:0}
+  .screen{display:none!important;animation:none!important}
+  #screen-cert{display:block!important}
+  #screen-cert > .eyebrow{display:none!important}
+  .certificate{max-width:185mm;margin:0 auto;box-shadow:none!important;border:0;border-radius:0;padding:0}
+  .cert-inner{padding:34px 26px 28px;min-height:245mm;display:flex;flex-direction:column;justify-content:center}
+  #sigPad{background:transparent!important}
+}
